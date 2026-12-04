@@ -47,9 +47,21 @@ h1{font-size:clamp(30px,5vw,46px);margin:0 0 7px;font-weight:800;letter-spacing:
 .footer{text-align:center;color:#a17d90;font-size:12px;padding:24px}
 @media(max-width:760px){.header{height:76px}.nav{padding:0 16px}.logo{font-size:33px}.lang{padding:10px 12px;min-width:112px;font-size:13px}main{padding:17px 12px 48px}.panel{padding:15px;border-radius:25px}.layout{grid-template-columns:1fr;gap:12px}.avatar-stage{min-height:350px;max-height:390px}.avatar-svg{height:360px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{grid-template-columns:25px minmax(0,1fr);grid-template-rows:auto auto;padding:10px;gap:5px;min-height:75px;border-radius:16px}.field .ico{grid-row:1/3;font-size:18px}.field label{font-size:12px}.field input{grid-column:2;width:100%;padding:6px;font-size:16px}.field small{display:none}.results{padding:13px}.measure-guide{padding:16px}.guide-grid{grid-template-columns:1fr}.guide-figure{min-height:300px}.guide-figure svg{height:300px}.extra{grid-template-columns:1fr 1fr}}
 @media(min-width:761px){.fields{padding:8px 0}.field{min-height:80px}}
+
+.auth-btn{border:1px solid #ffffffaa;background:#fff;color:#e90072;border-radius:28px;padding:11px 17px;font-weight:800;white-space:nowrap}
+.auth-modal{display:none;position:fixed;inset:0;z-index:100;background:#25101dcc;align-items:center;justify-content:center;padding:18px}
+.auth-modal.open{display:flex}.auth-card{width:min(440px,100%);background:#fff;border-radius:25px;padding:24px;box-shadow:0 20px 70px #24001655;position:relative}
+.auth-card h2{margin:0 0 6px;font-size:25px}.auth-card p{color:#856d7a;font-size:14px;line-height:1.5}
+.auth-card label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+.auth-card input{width:100%;border:1px solid #e8adc7;border-radius:12px;padding:12px;font-size:16px}
+.auth-actions{display:flex;gap:9px;margin-top:16px}.auth-actions button{flex:1;border:0;border-radius:13px;padding:13px;background:#f00078;color:#fff;font-weight:800}
+.auth-actions button.secondary{background:#fff0f6;color:#e90072}
+.auth-close{position:absolute;right:16px;top:13px;border:0;background:transparent;font-size:25px;color:#856d7a}
+.auth-message{min-height:20px;font-size:13px;color:#9a245b;margin-top:12px}.auth-user{font-size:12px;color:#fff;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:520px){.nav{gap:7px}.auth-btn{padding:9px 10px;font-size:12px}.lang{min-width:100px}}
 </style></head>
 <body>
-<header class="header"><nav class="nav"><a class="logo" href="#">SizeWise<span>♡</span></a><select class="lang" id="lang" aria-label="Language"><option value="en">🇬🇧 English</option><option value="fa">🇮🇷 فارسی</option><option value="it">🇮🇹 Italiano</option><option value="de">🇩🇪 Deutsch</option></select></nav></header>
+<header class="header"><nav class="nav"><a class="logo" href="#">SizeWise<span>♡</span></a><button class="auth-btn" id="authOpen" type="button">Sign in</button><span class="auth-user" id="authUser" hidden></span><select class="lang" id="lang" aria-label="Language"><option value="en">🇬🇧 English</option><option value="fa">🇮🇷 فارسی</option><option value="it">🇮🇹 Italiano</option><option value="de">🇩🇪 Deutsch</option></select></nav></header>
 <main>
 <section class="hero"><h1 id="pageTitle">Your Body Size</h1><p class="sub" id="pageSub">Add your measurements and see your shape live!</p></section>
 <section class="panel">
@@ -101,7 +113,21 @@ h1{font-size:clamp(30px,5vw,46px);margin:0 0 7px;font-weight:800;letter-spacing:
 <div class="guide-figure"><svg viewBox="0 0 260 470" height="350" aria-label="Measurement placement illustration"><path d="M92 110 Q130 90 168 110 L178 230 L165 290 L174 430 L145 430 L130 300 L115 430 L86 430 L95 290 L82 230Z" fill="#f2b39c" stroke="#cf8b79" stroke-width="2"/><path d="M100 117 L160 117 L153 220 L107 220Z" fill="#fff" stroke="#e0cdd4"/><path d="M96 42 Q94 8 130 8 Q166 8 164 44 Q155 28 130 28 Q108 28 96 42Z" fill="#57332e"/><ellipse cx="130" cy="53" rx="30" ry="37" fill="#f2b39c"/><path id="guideTape" d="M84 215 Q130 228 176 215" fill="none" stroke="#f00078" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/><path d="M84 208 L84 222 M176 208 L176 222" stroke="#f00078" stroke-width="3"/></svg></div>
 <div class="guide-copy"><div class="guide-item"><strong>Height</strong><span>Measure vertically from the top of your head to the floor.</span></div><div class="guide-item"><strong>Chest / Bust</strong><span>Wrap around the fullest part of your chest or bust.</span></div><div class="guide-item"><strong>Waist</strong><span>Measure around the narrowest part of your natural waist.</span></div><div class="guide-item"><strong>Hips</strong><span>Measure around the fullest part of your hips and seat.</span></div><div class="guide-item"><strong>Thigh</strong><span>Measure around the fullest part of one upper thigh.</span></div><div class="guide-item"><strong>Inseam</strong><span>Measure from the crotch to the ankle along the inside leg.</span></div></div>
 </div></section>
-</main><footer class="footer">SizeWise ♡ · Your body, your fit.</footer>
+</main>
+<div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="auth-card">
+  <button class="auth-close" id="authClose" type="button" aria-label="Close">×</button>
+  <h2 id="authTitle">Welcome to SizeWise</h2>
+  <p id="authIntro">Create an account to keep your measurements and preferences private and accessible on your devices.</p>
+  <form id="authForm">
+   <label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required>
+   <label for="authPassword">Password</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" required>
+   <div class="auth-actions"><button id="authSubmit" type="submit">Sign in</button><button class="secondary" id="authMode" type="button">Create account</button></div>
+  </form>
+  <div class="auth-message" id="authMessage" aria-live="polite"></div>
+ </div>
+</div>
+<footer class="footer">SizeWise ♡ · Your body, your fit.</footer>
 <script>
 const translations={
 en:{title:'Your Body Size',sub:'Add your measurements and see your shape live!',women:'Women ♀',men:'Men ♂',chest:'Chest / Bust',height:'Height',waist:'Waist',hips:'Hips',thigh:'Thigh',inseam:'Inseam',shape:'Your body shape',how:'How to Measure',howSub:'Tap a measurement to see exactly where to place the tape.',more:'＋ Add more body details',live:'Live preview · updates as you type',guides:{height:'Measure vertically from the top of your head to the floor.',chest:'Wrap the tape around the fullest part of your chest or bust.',waist:'Wrap the tape around the narrowest part of your waist. Keep it level and comfortably snug.',hips:'Measure around the fullest part of your hips and seat.',thigh:'Measure around the fullest part of one upper thigh.',inseam:'Measure from the crotch to the ankle along the inside leg.'}},
@@ -138,4 +164,69 @@ document.querySelectorAll('[data-skin]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-hair]').forEach(b=>b.addEventListener('click',()=>{hair=b.dataset.hair;updateAvatar()}));
 $('skinTone').addEventListener('change',e=>{skin=e.target.value;$('skin').setAttribute('stop-color',skin);updateAvatar()});$('hairTone').addEventListener('change',e=>{hair=e.target.value;updateAvatar()});
 const deviceLang=(navigator.language||'en').slice(0,2);$('lang').value=['en','fa','it','de'].includes(deviceLang)?deviceLang:'en';setLang($('lang').value);chooseField('waist');updateAvatar();
-</script></body></html>
+</script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm';
+const supabase = createClient('https://xbynkdfedsgfxvlxyzxz.supabase.co','sb_publishable_IlPwj0bM3Jc6oeB83h4JwQ_X6N58RHA');
+const el = id => document.getElementById(id);
+let creatingAccount = false;
+function showAuthMessage(message, isError=false){el('authMessage').textContent=message;el('authMessage').style.color=isError?'#b42318':'#9a245b';}
+function setAuthMode(create){
+ creatingAccount=create;
+ el('authTitle').textContent=create?'Create your SizeWise account':'Welcome back';
+ el('authIntro').textContent=create?'Create an account to keep your measurements and preferences private and accessible on your devices.':'Sign in to access your saved SizeWise profile.';
+ el('authSubmit').textContent=create?'Create account':'Sign in';
+ el('authMode').textContent=create?'I already have an account':'Create account';
+ el('authPassword').autocomplete=create?'new-password':'current-password';
+ showAuthMessage('');
+}
+function openAuth(){el('authModal').classList.add('open');el('authEmail').focus();}
+function closeAuth(){el('authModal').classList.remove('open');}
+function renderUser(user){
+ if(user){
+  el('authOpen').textContent='Sign out';
+  el('authUser').hidden=false;
+  el('authUser').textContent=user.email||'Signed in';
+  el('authUser').title=user.email||'';
+ }else{
+  el('authOpen').textContent='Sign in';
+  el('authUser').hidden=true;
+  el('authUser').textContent='';
+ }
+}
+el('authOpen').addEventListener('click',async()=>{
+ const {data:{session}}=await supabase.auth.getSession();
+ if(session){
+  const {error}=await supabase.auth.signOut();
+  if(error) alert(error.message);
+ }else openAuth();
+});
+el('authClose').addEventListener('click',closeAuth);
+el('authModal').addEventListener('click',e=>{if(e.target===el('authModal'))closeAuth();});
+el('authMode').addEventListener('click',()=>setAuthMode(!creatingAccount));
+el('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const email=el('authEmail').value.trim();
+ const password=el('authPassword').value;
+ el('authSubmit').disabled=true;
+ showAuthMessage(creatingAccount?'Creating your account…':'Signing you in…');
+ try{
+  if(creatingAccount){
+   const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.href.split('#')[0].split('?')[0]}});
+   if(error) throw error;
+   if(data.session){showAuthMessage('Account created and signed in.');}
+   else{showAuthMessage('Account created. Check your email to confirm your address, then sign in.');}
+  }else{
+   const {error}=await supabase.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   showAuthMessage('You are signed in.');
+   setTimeout(closeAuth,700);
+  }
+ }catch(error){showAuthMessage(error.message||'Something went wrong. Please try again.',true);}
+ finally{el('authSubmit').disabled=false;}
+});
+supabase.auth.onAuthStateChange((_event,session)=>renderUser(session?.user||null));
+const {data:{session}}=await supabase.auth.getSession();
+renderUser(session?.user||null);
+</script>
+</body></html>
