@@ -59,9 +59,26 @@ h1{font-size:clamp(30px,5vw,46px);margin:0 0 7px;font-weight:800;letter-spacing:
 .auth-close{position:absolute;right:16px;top:13px;border:0;background:transparent;font-size:25px;color:#856d7a}
 .auth-message{min-height:20px;font-size:13px;color:#9a245b;margin-top:12px}.auth-user{font-size:12px;color:#fff;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:520px){.nav{gap:7px}.auth-btn{padding:9px 10px;font-size:12px}.lang{min-width:100px}}
+
+.admin-btn{display:none;border:1px solid #fff9;background:#3a1230;color:#fff;border-radius:24px;padding:10px 14px;font-weight:800;white-space:nowrap}
+.admin-modal{display:none;position:fixed;inset:0;z-index:110;background:#1d0b18cc;padding:16px;overflow:auto}
+.admin-modal.open{display:block}.admin-shell{max-width:1120px;margin:24px auto;background:#fff8fb;border-radius:26px;padding:22px;box-shadow:0 20px 70px #0004}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-head h2{margin:0;color:#28111f}.admin-head p{margin:4px 0;color:#856d7a;font-size:13px}
+.admin-close{border:0;border-radius:20px;background:#ffe5f0;color:#a90055;padding:10px 15px;font-weight:800}
+.admin-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.admin-kpi{background:#fff;border:1px solid #f4c6da;border-radius:17px;padding:15px;min-height:90px}
+.admin-kpi span{display:block;color:#856d7a;font-size:12px}.admin-kpi strong{display:block;color:#e90072;font-size:27px;margin-top:6px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.admin-card{background:#fff;border:1px solid #f2cada;border-radius:18px;padding:15px;min-width:0}
+.admin-card h3{margin:0 0 12px;font-size:15px}
+.admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table th,.admin-table td{text-align:left;padding:9px 6px;border-bottom:1px solid #f6e1ea;overflow-wrap:anywhere}.admin-table th{color:#856d7a;font-weight:700}
+.admin-status{font-size:12px;color:#856d7a;margin-top:12px;min-height:18px}
+.admin-refresh{border:0;border-radius:20px;background:#f00078;color:#fff;padding:10px 15px;font-weight:800}
+@media(max-width:700px){.admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-grid{grid-template-columns:1fr}.admin-shell{padding:14px;margin:4px auto}.admin-btn{padding:8px 10px;font-size:12px}}
 </style></head>
 <body>
-<header class="header"><nav class="nav"><a class="logo" href="#">SizeWise<span>♡</span></a><button class="auth-btn" id="authOpen" type="button">Sign in</button><span class="auth-user" id="authUser" hidden></span><select class="lang" id="lang" aria-label="Language"><option value="en">🇬🇧 English</option><option value="fa">🇮🇷 فارسی</option><option value="it">🇮🇹 Italiano</option><option value="de">🇩🇪 Deutsch</option></select></nav></header>
+<header class="header"><nav class="nav"><a class="logo" href="#">SizeWise<span>♡</span></a><button class="auth-btn" id="authOpen" type="button">Sign in</button><button class="admin-btn" id="adminOpen" type="button">Admin</button><span class="auth-user" id="authUser" hidden></span><select class="lang" id="lang" aria-label="Language"><option value="en">🇬🇧 English</option><option value="fa">🇮🇷 فارسی</option><option value="it">🇮🇹 Italiano</option><option value="de">🇩🇪 Deutsch</option></select></nav></header>
 <main>
 <section class="hero"><h1 id="pageTitle">Your Body Size</h1><p class="sub" id="pageSub">Add your measurements and see your shape live!</p></section>
 <section class="panel">
@@ -127,7 +144,29 @@ h1{font-size:clamp(30px,5vw,46px);margin:0 0 7px;font-weight:800;letter-spacing:
   <div class="auth-message" id="authMessage" aria-live="polite"></div>
  </div>
 </div>
-<footer class="footer">SizeWise ♡ · Your body, your fit.</footer>
+
+<div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <section class="admin-shell">
+  <div class="admin-head"><div><h2 id="adminTitle">SizeWise · Admin dashboard</h2><p>Private overview · EU market</p></div><div style="display:flex;gap:8px"><button class="admin-refresh" id="adminRefresh" type="button">Refresh data</button><button class="admin-close" id="adminClose" type="button">Close</button></div></div>
+  <div class="admin-kpis">
+   <div class="admin-kpi"><span>Registered users</span><strong id="kpiUsers">—</strong></div>
+   <div class="admin-kpi"><span>New users · 30 days</span><strong id="kpiNew">—</strong></div>
+   <div class="admin-kpi"><span>Page views · 30 days</span><strong id="kpiViews">—</strong></div>
+   <div class="admin-kpi"><span>Sessions · 30 days</span><strong id="kpiSessions">—</strong></div>
+   <div class="admin-kpi"><span>Searches · 30 days</span><strong id="kpiSearches">—</strong></div>
+   <div class="admin-kpi"><span>Product clicks · 30 days</span><strong id="kpiClicks">—</strong></div>
+   <div class="admin-kpi"><span>Completed signups · 30 days</span><strong id="kpiSignups">—</strong></div>
+   <div class="admin-kpi"><span>Market</span><strong style="font-size:22px">EU</strong></div>
+  </div>
+  <div class="admin-grid">
+   <div class="admin-card"><h3>Daily activity · latest 14 days</h3><div style="overflow:auto"><table class="admin-table"><thead><tr><th>Date</th><th>Views</th><th>Sessions</th><th>Searches</th><th>Clicks</th></tr></thead><tbody id="adminDaily"><tr><td colspan="5">No data loaded</td></tr></tbody></table></div></div>
+   <div class="admin-card"><h3>Top searches</h3><div style="overflow:auto"><table class="admin-table"><thead><tr><th>Query</th><th>Audience</th><th>Searches</th></tr></thead><tbody id="adminSearches"><tr><td colspan="3">No data loaded</td></tr></tbody></table></div></div>
+   <div class="admin-card"><h3>Top clicked products</h3><div style="overflow:auto"><table class="admin-table"><thead><tr><th>Product</th><th>Seller</th><th>Clicks</th></tr></thead><tbody id="adminProducts"><tr><td colspan="3">No data loaded</td></tr></tbody></table></div></div>
+   <div class="admin-card"><h3>Privacy & data notes</h3><p style="font-size:12px;color:#856d7a;line-height:1.6;margin:0">This dashboard shows aggregated activity and product/search trends. Body measurements are not displayed here. Analytics are currently empty until consent-aware event tracking is implemented in the public site.</p><p style="font-size:12px;color:#856d7a;line-height:1.6">User directory and account emails are intentionally not exposed through this browser dashboard.</p></div>
+  </div>
+  <div class="admin-status" id="adminStatus" aria-live="polite"></div>
+ </section>
+</div><footer class="footer">SizeWise ♡ · Your body, your fit.</footer>
 <script>
 const translations={
 en:{title:'Your Body Size',sub:'Add your measurements and see your shape live!',women:'Women ♀',men:'Men ♂',chest:'Chest / Bust',height:'Height',waist:'Waist',hips:'Hips',thigh:'Thigh',inseam:'Inseam',shape:'Your body shape',how:'How to Measure',howSub:'Tap a measurement to see exactly where to place the tape.',more:'＋ Add more body details',live:'Live preview · updates as you type',guides:{height:'Measure vertically from the top of your head to the floor.',chest:'Wrap the tape around the fullest part of your chest or bust.',waist:'Wrap the tape around the narrowest part of your waist. Keep it level and comfortably snug.',hips:'Measure around the fullest part of your hips and seat.',thigh:'Measure around the fullest part of one upper thigh.',inseam:'Measure from the crotch to the ankle along the inside leg.'}},
@@ -228,5 +267,45 @@ el('authForm').addEventListener('submit',async e=>{
 supabase.auth.onAuthStateChange((_event,session)=>renderUser(session?.user||null));
 const {data:{session}}=await supabase.auth.getSession();
 renderUser(session?.user||null);
+</script>
+
+<script type="module">
+import { createClient as createAdminClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm';
+const adminDb=createAdminClient('https://xbynkdfedsgfxvlxyzxz.supabase.co','sb_publishable_IlPwj0bM3Jc6oeB83h4JwQ_X6N58RHA');
+const byId=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString();
+const safe=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function checkAdmin(){
+ const {data:{user},error}=await adminDb.auth.getUser();
+ const isAdmin=!error&&user?.app_metadata?.role==='admin';
+ byId('adminOpen').style.display=isAdmin?'inline-block':'none';
+ return isAdmin;
+}
+async function loadAdmin(){
+ byId('adminStatus').textContent='Loading dashboard…';
+ const isAdmin=await checkAdmin();
+ if(!isAdmin){byId('adminStatus').textContent='Access denied. Sign in with an administrator account.';return;}
+ const tasks=await Promise.all([
+  adminDb.from('admin_kpi_summary').select('*').single(),
+  adminDb.from('admin_daily_metrics').select('*').order('day',{ascending:false}).limit(14),
+  adminDb.from('admin_top_searches').select('*').limit(8),
+  adminDb.from('admin_top_products').select('*').limit(8)
+ ]);
+ const errors=tasks.filter(x=>x.error);
+ if(errors.length){byId('adminStatus').textContent='Some dashboard data could not be loaded: '+errors.map(x=>x.error.message).join(' · ');return;}
+ const k=tasks[0].data||{};
+ [['kpiUsers','registered_users'],['kpiNew','new_users_30d'],['kpiViews','page_views_30d'],['kpiSessions','sessions_30d'],['kpiSearches','searches_30d'],['kpiClicks','product_clicks_30d'],['kpiSignups','signups_30d']].forEach(([id,key])=>byId(id).textContent=fmt(k[key]));
+ const rows=(items,cols)=>items.length?items.map(item=>'<tr>'+cols.map(c=>'<td>'+safe(c(item))+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+cols.length+'">No activity recorded yet</td></tr>';
+ byId('adminDaily').innerHTML=rows(tasks[1].data||[],[x=>new Date(x.day).toLocaleDateString(),x=>fmt(x.page_views),x=>fmt(x.sessions),x=>fmt(x.searches),x=>fmt(x.product_clicks)]);
+ byId('adminSearches').innerHTML=rows(tasks[2].data||[],[x=>x.query_text,x=>x.audience,x=>fmt(x.searches)]);
+ byId('adminProducts').innerHTML=rows(tasks[3].data||[],[x=>x.product_name,x=>x.seller_name,x=>fmt(x.clicks)]);
+ byId('adminStatus').textContent='Updated '+new Date().toLocaleString()+' · '+(tasks[0].data?.registered_users??0)+' registered account(s).';
+}
+byId('adminOpen').addEventListener('click',()=>{byId('adminModal').classList.add('open');loadAdmin();});
+byId('adminClose').addEventListener('click',()=>byId('adminModal').classList.remove('open'));
+byId('adminRefresh').addEventListener('click',loadAdmin);
+byId('adminModal').addEventListener('click',e=>{if(e.target===byId('adminModal'))byId('adminModal').classList.remove('open');});
+adminDb.auth.onAuthStateChange(()=>{checkAdmin();});
+checkAdmin();
 </script>
 </body></html>
